@@ -1,0 +1,129 @@
+.cinza-slider {
+    transition: 0.3s all ease-in-out;
+}
+
+.cinza-slider .static-cell,
+.cinza-slider .slider-cell-content,
+.cinza-slider .slider-cell-link {
+    position: absolute;
+    display: block;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.cinza-slider .static-cell {
+    z-index: 1;
+}
+
+.cinza-slider .slider-cell {
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.cinza-slider .slider-cell .slider-cell-image {
+    width: 100%;
+    object-position: center;
+}
+
+.cinza-slider .slider-cell-content-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.cinza-slider .slider-cell-link {
+    z-index: 2;
+}
+
+.cinza-slider .slider-cell-content,
+.cinza-slider .flickity-prev-next-button, 
+.cinza-slider .flickity-page-dots {
+    z-index: 2;
+}
+
+.cinza-slider .flickity-prev-next-button {
+    color: #FFF;
+    background: transparent;
+    transition: 0.3s all ease-in-out;
+}
+
+.cinza-slider .flickity-prev-next-button:hover {
+    color: rgba(255, 255, 255, 0.5);
+    background: transparent;
+}
+
+.cinza-slider .flickity-page-dots {
+    bottom: 20px;
+}
+
+.cinza-slider .flickity-page-dots .dot {
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 1;
+    transition: 0.3s all ease-in-out;
+}
+
+.cinza-slider .flickity-page-dots .dot:hover, 
+.cinza-slider .flickity-page-dots .dot.is-selected {
+    background: #FFF;
+}
+
+/* Accessibility */
+
+.cinza-slider:focus,
+.cinza-slider:focus-visible,
+.cinza-slider .flickity-viewport:focus,
+.cinza-slider .flickity-viewport:focus-visible,
+.cinza-slider .slider-cell-link:focus {
+    outline: none !important;
+}
+
+.cinza-slider .slider-cell-link:focus-visible {
+	border: 3px solid !important;
+}
+
+/* Preloader */
+
+#overlayer {
+    width:100%;
+    height:100%;  
+    position:absolute;
+    z-index:1;
+    background:#4a4a4a;
+}
+.loader {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    z-index:3;
+    border: 4px solid #Fff;
+    top: 50%;
+    animation: loader 2s infinite ease;
+}
+
+.loader-inner {
+    vertical-align: top;
+    display: inline-block;
+    width: 100%;
+    background-color: #fff;
+    animation: loader-inner 2s infinite ease-in;
+}
+
+@keyframes loader {
+    0% {transform: rotate(0deg);}
+    25% {transform: rotate(180deg);}
+    50% {transform: rotate(180deg);}
+    75% {transform: rotate(360deg);}
+    100% {transform: rotate(360deg);}
+}
+
+@keyframes loader-inner {
+    0% {height: 0%;}
+    25% {height: 0%;}
+    50% {height: 100%;}
+    75% {height: 100%;}
+    100% {height: 0%;}
+}
