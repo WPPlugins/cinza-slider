@@ -3,8 +3,8 @@ Contributors: madebycinza, razorfrog
 Tags: slider, slideshow, carousel, metafizzy, flickity
 Requires at least: 5.2
 Tested up to: 6.0
-Requires PHP: 7.0
-Stable tag: 1.0.6
+Requires PHP: 7.2
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,13 @@ Upload the Cinza Slider plugin to your WordPress site, activate it, and start cr
 2. Slide cell fields
 
 == Changelog ==
+= 1.0.7 =
+*Release Date - 17th June, 2022*
+
+* PHP 8 compatibility update
+* Added unique ID for each slider cell
+* updated shortcode validations
+
 = 1.0.6 =
 *Release Date - 16th June, 2022*
 
