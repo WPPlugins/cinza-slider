@@ -2,9 +2,9 @@
 Contributors: madebycinza, razorfrog
 Tags: slider, slideshow, carousel, metafizzy, flickity
 Requires at least: 5.2
-Tested up to: 6.6.2
+Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,12 @@ Upload the Cinza Slider plugin to your WordPress site, activate it, and start cr
 
 == Changelog ==
 
+= 1.3.1 =
+*Release Date – 9th December, 2025*
+
+* Security fixes
+* WP 6.9 compatibility test
+
 = 1.3.0 =
 *Release Date - 22nd October, 2024*
 
@@ -32,7 +38,7 @@ Upload the Cinza Slider plugin to your WordPress site, activate it, and start cr
 = 1.2.9 =
 *Release Date - 20th February, 2024*
 
-* Minor CSS accessibility fix 
+* Minor CSS accessibility fix
 
 = 1.2.8 =
 *Release Date - 14th February, 2024*
@@ -59,7 +65,7 @@ Upload the Cinza Slider plugin to your WordPress site, activate it, and start cr
 = 1.2.4 =
 *Release Date - 26th July, 2023*
 
-* Added lazyLoad option 
+* Added lazyLoad option
 
 = 1.2.3 =
 *Release Date - 16th June, 2023*
@@ -74,7 +80,7 @@ Upload the Cinza Slider plugin to your WordPress site, activate it, and start cr
 = 1.2.1 =
 *Release Date - 18th April, 2023*
 
-* Added mfAccessibility and rfAccessibility options for frontend accessibility 
+* Added mfAccessibility and rfAccessibility options for frontend accessibility
 * Added better support for <PICTURE> tag syntax
 * Updated how setGallerySize and adaptiveHeight work together
 * Updated backend style and made accessibility improvements
@@ -90,7 +96,7 @@ Upload the Cinza Slider plugin to your WordPress site, activate it, and start cr
 = 1.1.4 =
 *Release Date - 9th December, 2022*
 
-* Added Gradient overlay browser compatibility 
+* Added Gradient overlay browser compatibility
 * Disabled single posts
 * Backend responsiveness improvements
 
@@ -143,7 +149,7 @@ Upload the Cinza Slider plugin to your WordPress site, activate it, and start cr
 = 1.0.6 =
 *Release Date - 16th June, 2022*
 
-* Fixed frontend js draggable error 
+* Fixed frontend js draggable error
 * Fixed backend style
 
 = 1.0.5 =

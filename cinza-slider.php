@@ -4,13 +4,14 @@
  * Plugin Name:       Cinza Slider
  * Plugin URI:        https://cinza.io/plugin/cinza-slider/
  * Description:       A minimal slider plugin.
- * Version:           1.3.0
+ * Version:           1.3.1
  * Requires at least: 5.2
  * Requires PHP:      7.2
  * Author:            Cinza Web Design
  * Author URI:        https://cinza.io/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       cinza-slider
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -21,10 +22,10 @@ defined( 'ABSPATH' ) || exit;
 
 add_action( 'wp_enqueue_scripts', 'cslider_scripts_frontend_init' );
 function cslider_scripts_frontend_init( $hook ) {
-	
+
 	// Register scripts only on frontend
 	if ( is_admin() ) return;
-	
+
     // CSS
     wp_register_style('flickity', plugins_url('/assets/css/flickity.min.css', __FILE__), array(), '2.2.2', false);
     wp_register_style('flickity-fade', plugins_url('/assets/css/flickity-fade.css', __FILE__), array(), '1.0.0', false);
@@ -42,17 +43,17 @@ function cslider_scripts_frontend_init( $hook ) {
 // Register scrips for backend
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-add_action( 'admin_enqueue_scripts', 'add_script_to_cslider_cpt' );
-function add_script_to_cslider_cpt() {
+add_action( 'admin_enqueue_scripts', 'cslider_add_script_to_cpt' );
+function cslider_add_script_to_cpt() {
     global $post_type;
-    
+
 	// Register scripts only on backend
 	if ( !is_admin() ) return;
 
     // Admin
     wp_register_style('cslider-admin', plugins_url('/assets/css/backend-admin.css', __FILE__), array(), '1.2.4', false);
     wp_enqueue_style('cslider-admin');
- 
+
     // Register scripts below only on cslider CPT pages only
 	if( $post_type != 'cinza_slider' ) return;
 
@@ -78,25 +79,25 @@ include_once( CSLIDER_PATH . 'includes/backend-shortcodes.php' );
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 register_activation_hook( __FILE__, 'cslider_activate' );
-function cslider_activate() { 
-	
+function cslider_activate() {
+
     // Register CPT
-    cslider_register_post_type(); 
-    
+    cslider_register_post_type();
+
     // Reset permalinks
-    flush_rewrite_rules(); 
+    flush_rewrite_rules();
 }
-    
+
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Deactivation hook
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 register_deactivation_hook( __FILE__, 'cslider_deactivate' );
 function cslider_deactivate() {
-    
+
     // Unregister CPT
     unregister_post_type( 'cinza_slider' );
-    
+
     // Reset permalinks
     flush_rewrite_rules();
 }
