@@ -4,7 +4,7 @@
  * Plugin Name:       Cinza Slider
  * Plugin URI:        https://cinza.io/plugin/cinza-slider/
  * Description:       A minimal slider plugin.
- * Version:           1.3.1
+ * Version:           1.3.2
  * Requires at least: 5.2
  * Requires PHP:      7.2
  * Author:            Cinza Web Design
@@ -36,7 +36,7 @@ function cslider_scripts_frontend_init( $hook ) {
     wp_register_script('flickity', plugins_url('/assets/js/flickity.pkgd.min.js', __FILE__), array('jquery'), '2.3.0', false);
     wp_register_script('flickity-fade', plugins_url('/assets/js/flickity-fade.js', __FILE__), array('jquery'), '1.0.0', false);
     wp_register_script('flickity-hash', plugins_url('/assets/js/flickity-hash.js', __FILE__), array('jquery'), '1.0.4', false);
-    wp_register_script('cslider-frontend', plugins_url('/assets/js/frontend-script.js', __FILE__), array('jquery'), '1.2.1', false);
+    wp_register_script('cslider-frontend', plugins_url('/assets/js/frontend-script.js', __FILE__), array('jquery'), '1.2.2', false);
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
