@@ -10,15 +10,23 @@ jQuery(document).ready(function($) {
     // Fix: Flickity stops autoPlay permanently on any click/tap (via its internal pointerDown
     // listener), regardless of the pauseAutoPlayOnHover setting. For non-draggable sliders, that
     // listener only serves to pause on click/hover, so remove it when pauseAutoPlayOnHover is off.
+    //
+    // Flickity's own data-flickity auto-init also runs on DOMContentLoaded, via a listener
+    // registered separately from jQuery's ready callback. Whichever registers first wins, so this
+    // check can otherwise run before Flickity has instantiated the sliders (window.Flickity.data()
+    // still undefined) on slower devices/connections. Deferring to the next tick lets that init
+    // finish first regardless of listener order.
     /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    $(".cinza-slider[data-flickity]").each(function() {
-        var flkty = window.Flickity && window.Flickity.data(this);
+    setTimeout(function() {
+        $(".cinza-slider[data-flickity]").each(function() {
+            var flkty = window.Flickity && window.Flickity.data(this);
 
-        if ( flkty && flkty.options.autoPlay && !flkty.options.pauseAutoPlayOnHover && !flkty.options.draggable ) {
-            flkty.off('pointerDown', window.Flickity.prototype.stopPlayer);
-        }
-    });
+            if ( flkty && flkty.options.autoPlay && !flkty.options.pauseAutoPlayOnHover && !flkty.options.draggable ) {
+                flkty.off('pointerDown', window.Flickity.prototype.stopPlayer);
+            }
+        });
+    }, 0);
 
     /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     // Accessibility improvements

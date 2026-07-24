@@ -4,7 +4,7 @@ Tags: slider, slideshow, carousel, metafizzy, flickity
 Requires at least: 5.2
 Tested up to: 7.0
 Requires PHP: 7.2
-Stable tag: 1.3.2
+Stable tag: 1.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,11 @@ Upload the Cinza Slider plugin to your WordPress site, activate it, and start cr
 2. Slide cell fields
 
 == Changelog ==
+
+= 1.3.3 =
+*Release Date – 24th July, 2026*
+
+* Fixed autoPlay still stopping permanently after a tap on mobile when pauseAutoPlayOnHover is disabled
 
 = 1.3.2 =
 *Release Date – 9th July, 2026*
