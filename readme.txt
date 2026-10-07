@@ -2,9 +2,9 @@
 Contributors: madebycinza, razorfrog
 Tags: slider, slideshow, carousel, metafizzy, flickity
 Requires at least: 5.2
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.3.3
+Stable tag: 1.3.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,14 +15,28 @@ Cinza Slider is a minimal slider plugin built with <a href="https://flickity.met
 
 Visit our website to view the <a href="https://cinza.io/plugin/cinza-slider/" target="_blank">plugin demo</a>.
 
+For autoplay sliders, an optional Play/Pause button lets visitors stop and restart the slideshow. Enable it under Options > Navigation in the slider editor. It is disabled by default and appears only when autoplay is enabled and there are at least two slides.
+
 == Installation ==
 Upload the Cinza Slider plugin to your WordPress site, activate it, and start creating sliders.
 
 == Screenshots ==
 1. Global slider settings
 2. Slide cell fields
+3. Optional Play/Pause button in the bottom-right corner
 
 == Changelog ==
+
+= 1.3.4 =
+*Release Date – 7th October, 2026*
+
+* Added an optional, keyboard-accessible Play/Pause button in the bottom-right corner
+* The new control is disabled by default and requires autoPlay and at least two slides
+* Kept existing slider settings, autoplay looping and click/tap behavior unchanged
+* Kept explicitly paused sliders stopped when the browser tab becomes visible again
+* Prevented duplicate controls after slider destruction and reinitialization
+* Added direct-access protection to included PHP files
+* Tested with WordPress 7.1.3
 
 = 1.3.3 =
 *Release Date – 24th July, 2026*
@@ -192,3 +206,8 @@ Upload the Cinza Slider plugin to your WordPress site, activate it, and start cr
 *Release Date - 15th December, 2021*
 
 * First release!
+
+== Upgrade Notice ==
+
+= 1.3.4 =
+Adds an optional Play/Pause button, disabled by default. Enable it per slider under Options > Navigation. Tested with WordPress 7.1.3.

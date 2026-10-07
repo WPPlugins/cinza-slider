@@ -1,5 +1,7 @@
 <?php
 
+defined( 'ABSPATH' ) || exit;
+
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Register CPT: cslider
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -186,6 +188,7 @@ function cslider_meta_box_options( $post ) {
 
 	$temp_prevNextButtons = isset( $cslider_options['cslider_prevNextButtons'] ) ? esc_attr( $cslider_options['cslider_prevNextButtons'] ) : '1';
 	$temp_pageDots        = isset( $cslider_options['cslider_pageDots'] ) ? esc_attr( $cslider_options['cslider_pageDots'] ) : '1';
+	$temp_playPauseButton = isset( $cslider_options['cslider_playPauseButton'] ) ? esc_attr( $cslider_options['cslider_playPauseButton'] ) : '0';
 	$temp_draggable       = isset( $cslider_options['cslider_draggable'] ) ? esc_attr( $cslider_options['cslider_draggable'] ) : '1';
 	$temp_hash            = isset( $cslider_options['cslider_hash'] ) ? esc_attr( $cslider_options['cslider_hash'] ) : '0';
 	$temp_mfAccessibility = isset( $cslider_options['cslider_mfAccessibility'] ) ? esc_attr( $cslider_options['cslider_mfAccessibility'] ) : '1';
@@ -309,6 +312,17 @@ function cslider_meta_box_options( $post ) {
 				</td>
 				<td class="cslider-options col-3">
 					Creates and enables page dots.
+				</td>
+			</tr>
+			<tr>
+				<td class="cslider-options col-1">
+					<label for="cslider_playPauseButton"><?php esc_html_e( 'Play/Pause button', 'cinza-slider' ); ?></label>
+				</td>
+				<td class="cslider-options col-2">
+					<input type="checkbox" name="cslider_playPauseButton" id="cslider_playPauseButton" class="widefat cslider-playPauseButton" value="1" <?php checked( '1', $temp_playPauseButton ); ?> />
+				</td>
+				<td class="cslider-options col-3">
+					<?php esc_html_e( 'Adds a small Play/Pause button in the bottom-right corner. Requires autoPlay and at least two slides. Disabled by default.', 'cinza-slider' ); ?>
 				</td>
 			</tr>
 			<tr>
@@ -900,6 +914,7 @@ function cslider_save_fields_meta_boxes( $post_id ) {
 
 	$cslider_prevNextButtons      = isset( $post_data['cslider_prevNextButtons'] ) ? sanitize_key( $post_data['cslider_prevNextButtons'] ) : '';
 	$cslider_pageDots             = isset( $post_data['cslider_pageDots'] ) ? sanitize_key( $post_data['cslider_pageDots'] ) : '';
+	$cslider_playPauseButton      = isset( $post_data['cslider_playPauseButton'] ) && '1' === $post_data['cslider_playPauseButton'];
 	$cslider_draggable            = isset( $post_data['cslider_draggable'] ) ? sanitize_key( $post_data['cslider_draggable'] ) : '';
 	$cslider_hash                 = isset( $post_data['cslider_hash'] ) ? sanitize_key( $post_data['cslider_hash'] ) : '';
 	$cslider_mfAccessibility      = isset( $post_data['cslider_mfAccessibility'] ) ? sanitize_key( $post_data['cslider_mfAccessibility'] ) : '';
@@ -937,6 +952,7 @@ function cslider_save_fields_meta_boxes( $post_id ) {
 
 	$new_options['cslider_prevNextButtons']  = $cslider_prevNextButtons ? '1' : '0';
 	$new_options['cslider_pageDots']         = $cslider_pageDots ? '1' : '0';
+	$new_options['cslider_playPauseButton']  = $cslider_playPauseButton ? '1' : '0';
 	$new_options['cslider_draggable']        = $cslider_draggable ? '1' : '0';
 	$new_options['cslider_hash']             = $cslider_hash ? '1' : '0';
 	$new_options['cslider_mfAccessibility']  = $cslider_mfAccessibility ? '1' : '0';

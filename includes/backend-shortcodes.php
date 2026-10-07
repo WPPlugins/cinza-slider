@@ -1,4 +1,6 @@
 <?php
+
+defined( 'ABSPATH' ) || exit;
 	
 add_action( 'init', 'cslider_shortcodes_init' );
 function cslider_shortcodes_init() {
@@ -47,6 +49,7 @@ function cslider_shortcode( $atts = [], $content = null, $tag = 'cinzaslider' ) 
 	
 	$cslider_prevNextButtons = isset($cslider_options['cslider_prevNextButtons']) ? esc_attr($cslider_options['cslider_prevNextButtons']) : '1';
 	$cslider_pageDots = isset($cslider_options['cslider_pageDots']) ? esc_attr($cslider_options['cslider_pageDots']) : '1';
+	$cslider_playPauseButton = isset($cslider_options['cslider_playPauseButton']) && '1' === (string) $cslider_options['cslider_playPauseButton'];
 	$cslider_draggable = isset($cslider_options['cslider_draggable']) ? esc_attr($cslider_options['cslider_draggable']) : '1';
 	$cslider_hash = isset($cslider_options['cslider_hash']) ? esc_attr($cslider_options['cslider_hash']) : '0';
 	$cslider_mfAccessibility = isset($cslider_options['cslider_mfAccessibility']) ? esc_attr($cslider_options['cslider_mfAccessibility']) : '0';
@@ -305,7 +308,16 @@ function cslider_shortcode( $atts = [], $content = null, $tag = 'cinzaslider' ) 
     
     $style .= "</style>";
 
+    // The new control is opt-in. Missing settings leave existing slider markup unchanged.
+    $play_pause_attributes = '';
+    if ($cslider_playPauseButton && intval($cslider_autoPlay) > 0) {
+        wp_enqueue_script('cslider-play-pause');
+        $play_pause_attributes = ' data-cinza-play-pause="true"'
+            . ' data-cinza-pause-label="' . esc_attr__('Pause slideshow', 'cinza-slider') . '"'
+            . ' data-cinza-play-label="' . esc_attr__('Play slideshow', 'cinza-slider') . '"';
+    }
+
     // Output
-    $o = '<div class="cinza-slider cinza-slider-'.$slider_id.' '.$slider_classes.' animate__animated animate__fadeIn" data-flickity='. $options .'>'. $static . $slides .'</div>'. $style;
+    $o = '<div class="cinza-slider cinza-slider-'.$slider_id.' '.$slider_classes.' animate__animated animate__fadeIn" data-flickity='. $options . $play_pause_attributes .'>'. $static . $slides .'</div>'. $style;
     return $o;
 }
