@@ -1,10 +1,10 @@
 === Cinza Slider ===
-Contributors: madebycinza, razorfrog
+Contributors: razorfrog
 Tags: slider, slideshow, carousel, metafizzy, flickity
 Requires at least: 5.2
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.4.0
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ A minimal slider plugin built with Flickity.
 == Description ==
 Cinza Slider is a minimal slider plugin built with <a href="https://flickity.metafizzy.co/" target="_blank">Flickity</a> by Metafizzy. It makes lightweight and flexible sliders that can be easily customized with CSS.
 
-Visit our website to view the <a href="https://cinza.io/plugin/cinza-slider/" target="_blank">plugin demo</a>.
+Visit our website to view the <a href="https://razorfrog.com/cinza-slider/" target="_blank">plugin demo</a>.
 
 For autoplay sliders, an optional Play/Pause button lets visitors stop and restart the slideshow. Enable it under Options > Navigation in the slider editor. It is disabled by default and appears only when autoplay is enabled and there are at least two slides.
 
@@ -28,6 +28,16 @@ Upload the Cinza Slider plugin to your WordPress site, activate it, and start cr
 == Changelog ==
 
 Newest first. Dates are YYYY-MM-DD.
+
+= 2.0.0 (2026-10-30) =
+Razorfrog is now the developer of Cinza Slider. Settings, layout and behavior work as before.
+
+Changed
+* The plugin author and links now point to Razorfrog (razorfrog.com).
+* The plugin demo is now at razorfrog.com/cinza-slider.
+
+Removed
+* The Cinza button in the editor's Developers box.
 
 = 1.4.0 (2026-10-30) =
 Security release. Slider settings, layout and behavior work as before.
@@ -123,7 +133,7 @@ Changed
 
 = 1.2.0 (2023-01-27) =
 Changed
-* Updated the Cinza website and demo links.
+* Updated the website and demo links.
 * Tested with WordPress 6.1.1.
 
 = 1.1.4 (2022-12-09) =
@@ -213,6 +223,9 @@ Fixed
 First release.
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+Razorfrog is now the developer of Cinza Slider. No changes to settings or behavior.
 
 = 1.4.0 =
 Security release. No changes to slider settings or behavior.

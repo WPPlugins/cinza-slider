@@ -855,16 +855,11 @@ function cslider_meta_box_doc( $post ) {
 
 function cslider_meta_box_credits( $post ) {
 	$metafizzy_logo = plugin_dir_url( dirname( __FILE__ ) ) . 'assets/images/metafizzy-icon.png';
-	$cinza_logo     = plugin_dir_url( dirname( __FILE__ ) ) . 'assets/images/cinza-icon-pink.png';
 	$razorfrog_logo = plugin_dir_url( dirname( __FILE__ ) ) . 'assets/images/razorfrog-icon-turquoise.png';
 	?>
 	<a href="<?php echo esc_url( 'https://metafizzy.co/' ); ?>" class="button" target="_blank" rel="noopener">
 		<img src="<?php echo esc_url( $metafizzy_logo ); ?>" alt="Metafizzy" />
 		<span>Metafizzy</span>
-	</a>
-	<a href="<?php echo esc_url( 'https://cinza.io/' ); ?>" class="button" target="_blank" rel="noopener">
-		<img src="<?php echo esc_url( $cinza_logo ); ?>" alt="Cinza" />
-		<span>Cinza</span>
 	</a>
 	<a href="<?php echo esc_url( 'https://razorfrog.com/' ); ?>" class="button" target="_blank" rel="noopener">
 		<img src="<?php echo esc_url( $razorfrog_logo ); ?>" alt="Razorfrog" />

@@ -2,13 +2,13 @@
 
 /**
  * Plugin Name:       Cinza Slider
- * Plugin URI:        https://cinza.io/plugin/cinza-slider/
+ * Plugin URI:        https://razorfrog.com/cinza-slider/
  * Description:       A minimal slider plugin.
- * Version:           1.4.0
+ * Version:           2.0.0
  * Requires at least: 5.2
  * Requires PHP:      7.2
- * Author:            Cinza Web Design
- * Author URI:        https://cinza.io/
+ * Author:            Razorfrog Web Design
+ * Author URI:        https://razorfrog.com/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       cinza-slider
