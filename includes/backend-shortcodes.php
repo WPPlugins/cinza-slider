@@ -166,15 +166,15 @@ function cslider_shortcode( $atts = [], $content = null, $tag = 'cinzaslider' ) 
 			$img_alt = get_post_meta($img_id, '_wp_attachment_image_alt', true);
 	        
             if(boolval($cslider_lazyLoad)) {
-	            $layer_img = "<img class='slider-cell-image cs-lazyLoad-on' data-flickity-lazyload='{$img_url}' alt='{$img_alt}' />";
+	            $layer_img = "<img class='slider-cell-image cs-lazyLoad-on' data-flickity-lazyload='" . esc_attr( $img_url ) . "' alt='" . esc_attr( $img_alt ) . "' />";
             } else {
-	            $layer_img = "<img class='slider-cell-image cs-lazyLoad-off' src='{$img_url}' alt='{$img_alt}' />";
+	            $layer_img = "<img class='slider-cell-image cs-lazyLoad-off' src='" . esc_attr( $img_url ) . "' alt='" . esc_attr( $img_alt ) . "' />";
             }
         }
 
         $layer_link = '';
         if(!empty($field['cslider_link'])) {
-            $layer_link .= '<a href="'. $field['cslider_link'] .'" '. $layer_link_target .' class="slider-cell-link"></a>';
+            $layer_link .= '<a href="'. esc_url( $field['cslider_link'] ) .'" '. $layer_link_target .' class="slider-cell-link"></a>';
         }
 
         $layer_content = '';
@@ -188,7 +188,7 @@ function cslider_shortcode( $atts = [], $content = null, $tag = 'cinzaslider' ) 
 		if(isset($field['cslider_cell_id'])) {
 			$existing_cell_id = $field['cslider_cell_id'];	
 		}
-        $slides .=  '<div id="'. $existing_cell_id .'" class="slider-cell">' . $layer_img . $layer_content . '</div>';
+        $slides .=  '<div id="'. esc_attr( $existing_cell_id ) .'" class="slider-cell">' . $layer_img . $layer_content . '</div>';
     }
 
     // Dynamic style 

@@ -4,7 +4,7 @@ Tags: slider, slideshow, carousel, metafizzy, flickity
 Requires at least: 5.2
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.3.4
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,187 +27,195 @@ Upload the Cinza Slider plugin to your WordPress site, activate it, and start cr
 
 == Changelog ==
 
-= 1.3.4 =
-*Release Date – 7th October, 2026*
+Newest first. Dates are YYYY-MM-DD.
 
-* Added an optional, keyboard-accessible Play/Pause button in the bottom-right corner
-* The new control is disabled by default and requires autoPlay and at least two slides
-* Kept existing slider settings, autoplay looping and click/tap behavior unchanged
-* Kept explicitly paused sliders stopped when the browser tab becomes visible again
-* Prevented duplicate controls after slider destruction and reinitialization
-* Added direct-access protection to included PHP files
-* Tested with WordPress 7.1.3
+= 1.4.0 (2026-10-30) =
+Security release. Slider settings, layout and behavior work as before.
 
-= 1.3.3 =
-*Release Date – 24th July, 2026*
+Changed
+* Tested with WordPress 7.1.
 
-* Fixed autoPlay still stopping permanently after a tap on mobile when pauseAutoPlayOnHover is disabled
+Security
+* Slide IDs, slide links and image alt text are now escaped in the slider output.
 
-= 1.3.2 =
-*Release Date – 9th July, 2026*
+= 1.3.4 (2026-10-07) =
+Existing slider settings, autoplay looping and click/tap behavior are unchanged.
 
-* Fixed autoPlay stopping permanently after a click when pauseAutoPlayOnHover is disabled
-* WP 7.0 compatibility test
+Added
+* Optional, keyboard-accessible Play/Pause button in the bottom-right corner. It is off by default and needs autoplay and at least two slides.
+* Sliders paused with the button stay paused when the browser tab becomes visible again.
+* The button is not duplicated when a slider is removed and set up again.
 
-= 1.3.1 =
-*Release Date – 9th December, 2025*
+Changed
+* Tested with WordPress 7.1.3.
 
-* Security fixes
-* WP 6.9 compatibility test
+Security
+* The included PHP files can't be opened directly.
 
-= 1.3.0 =
-*Release Date - 22nd October, 2024*
+= 1.3.3 (2026-07-24) =
+Fixed
+* Autoplay no longer stops for good after a tap on mobile when Pause autoplay on hover is off.
 
-* WP 6.6.2 compatibility test
+= 1.3.2 (2026-07-09) =
+Changed
+* Tested with WordPress 7.0.
 
-= 1.2.9 =
-*Release Date - 20th February, 2024*
+Fixed
+* Autoplay no longer stops for good after a click when Pause autoplay on hover is off.
 
-* Minor CSS accessibility fix
+= 1.3.1 (2025-12-09) =
+Changed
+* Tested with WordPress 6.9.
 
-= 1.2.8 =
-*Release Date - 14th February, 2024*
+Security
+* Security fixes.
 
-* Disabled single post frontend in register_post_type
-* WP 6.4.3 compatibility test
+= 1.3.0 (2024-10-22) =
+Changed
+* Tested with WordPress 6.6.2.
 
-= 1.2.7 =
-*Release Date - 21st December, 2023*
+= 1.2.9 (2024-02-20) =
+Fixed
+* Minor CSS accessibility fix.
 
-* Fixed rfAccessibility tab index
-* WP 6.4.2 compatibility test
+= 1.2.8 (2024-02-14) =
+Changed
+* Sliders no longer have their own single page on the front end.
+* Tested with WordPress 6.4.3.
 
-= 1.2.6 =
-*Release Date - 12th December, 2023*
+= 1.2.7 (2023-12-21) =
+Changed
+* Tested with WordPress 6.4.2.
 
-* Added alt text to images
+Fixed
+* Tab order with the rfAccessibility setting.
 
-= 1.2.5 =
-*Release Date - 1st August, 2023*
+= 1.2.6 (2023-12-12) =
+Added
+* Alt text on slide images.
 
-* Fixed lazyLoad option
+= 1.2.5 (2023-08-01) =
+Fixed
+* The lazyLoad setting.
 
-= 1.2.4 =
-*Release Date - 26th July, 2023*
+= 1.2.4 (2023-07-26) =
+Added
+* lazyLoad setting.
 
-* Added lazyLoad option
+= 1.2.3 (2023-06-16) =
+Changed
+* Minor interface improvements.
 
-= 1.2.3 =
-*Release Date - 16th June, 2023*
+= 1.2.2 (2023-05-19) =
+Fixed
+* Conflict between the image size and the `<picture>` tag.
 
-* Minor interface improvements
+= 1.2.1 (2023-04-18) =
+Added
+* mfAccessibility and rfAccessibility settings for front-end accessibility.
+* Better support for the `<picture>` tag.
 
-= 1.2.2 =
-*Release Date - 19th May, 2023*
+Changed
+* Updated how setGallerySize and adaptiveHeight work together.
+* Checkboxes in the editor are now toggles.
+* Updated the editor style, with accessibility improvements.
+* Tested with WordPress 6.2.
 
-* Fixed image size / <picture> conflict
+= 1.2.0 (2023-01-27) =
+Changed
+* Updated the Cinza website and demo links.
+* Tested with WordPress 6.1.1.
 
-= 1.2.1 =
-*Release Date - 18th April, 2023*
+= 1.1.4 (2022-12-09) =
+Added
+* Browser compatibility setting for gradient overlays.
 
-* Added mfAccessibility and rfAccessibility options for frontend accessibility
-* Added better support for <PICTURE> tag syntax
-* Updated how setGallerySize and adaptiveHeight work together
-* Updated backend style and made accessibility improvements
-* Convert backend checkboxes into toggles
-* WP 6.2 compatibility test
+Changed
+* Sliders no longer have single pages.
+* The editor works better on smaller screens.
+* Tested with WordPress 6.1.
 
-= 1.2.0 =
-*Release Date - 27th January, 2023*
+= 1.1.3 (2022-11-07) =
+Changed
+* Tested with WordPress 6.1.
 
-* Cinza website and demo URLs update
-* WP 6.1.1 compatibility test
+= 1.1.2 (2022-10-20) =
+Added
+* Developers box in the editor.
 
-= 1.1.4 =
-*Release Date - 9th December, 2022*
+Changed
+* Updated the editor style.
+* Updated the plugin's WordPress.org images.
 
-* Added Gradient overlay browser compatibility
-* Disabled single posts
-* Backend responsiveness improvements
+Fixed
+* PHP 8.0 compatibility fixes.
 
-* WP 6.1 compatibility test
+= 1.1.1 (2022-09-15) =
+Added
+* With Rank Math, sliders are set to noindex, nofollow.
 
-= 1.1.3 =
-*Release Date - 7th November, 2022*
+Changed
+* The Rank Math filters only run when Rank Math is active.
+* Improved meta field validation.
 
-* WP 6.1 compatibility test
+= 1.1.0 (2022-08-17) =
+Fixed
+* PHP 8 warnings.
 
-= 1.1.2 =
-*Release Date - 20th October, 2022*
+= 1.0.9 (2022-08-04) =
+Fixed
+* The static layer.
 
-* Added Developers meta box
-* Updated backend CSS
-* Updated plugin WP Repo assets
-* PHP v8.0 tests and fixes
+= 1.0.8 (2022-08-03) =
+Added
+* Hash navigation setting, using Flickity hash 1.0.4 (modified from 1.0.3).
 
-= 1.1.1 =
-*Release Date - 15th September, 2022*
+Changed
+* Updated Flickity from 2.2.2 to 2.3.0.
 
-* Improved meta field validations
-* Added condition to check if Rank Math is active before filter exclude_post_type
-* Added new Rank Math filter set robots to noindex nofollow
+Fixed
+* Slide IDs.
 
-= 1.1.0 =
-*Release Date - 17th August, 2022*
+= 1.0.7 (2022-06-17) =
+Added
+* A unique ID for each slide.
 
-* PHP 8 warning fixes
+Changed
+* Updated the shortcode validation.
+* Tested with PHP 8.
 
-= 1.0.9 =
-*Release Date - 4th August, 2022*
+= 1.0.6 (2022-06-16) =
+Fixed
+* A front-end script error with the draggable setting.
+* The editor style.
 
-* Fixed static layer
+= 1.0.5 (2022-06-01) =
+Changed
+* Tested with WordPress 6.0.
 
-= 1.0.8 =
-*Release Date - 3rd August, 2022*
+= 1.0.4 (2022-05-25) =
+Fixed
+* Custom post type and shortcode fixes.
 
-* Added hash navigation option with Flickity hash v1.0.4 (modified from v1.0.3)
-* Updated flickity.pkgd.min.js from v2.2.2 to v2.3.0
-* Fixed slider cell ID
+= 1.0.3 (2022-05-25) =
+Changed
+* Interface improvements.
 
-= 1.0.7 =
-*Release Date - 17th June, 2022*
+= 1.0.2 (2021-12-22) =
+Fixed
+* Minor bug fixes.
 
-* PHP 8 compatibility test
-* Added unique ID for each slider cell
-* updated shortcode validations
+= 1.0.1 (2021-12-22) =
+Fixed
+* Minor bug fixes.
 
-= 1.0.6 =
-*Release Date - 16th June, 2022*
-
-* Fixed frontend js draggable error
-* Fixed backend style
-
-= 1.0.5 =
-*Release Date - 1st June, 2022*
-
-* WP 6.0 compatibility test
-
-= 1.0.4 =
-*Release Date - 25th May, 2022*
-
-* Custom Post Type and shortcode fixes
-
-= 1.0.3 =
-*Release Date - 25th May, 2022*
-
-* UI/UX improvements
-
-= 1.0.2 =
-*Release Date - 22nd December, 2021*
-
-* Minor bug fixes
-
-= 1.0.1 =
-*Release Date - 22nd December, 2021*
-
-* Minor bug fixes
-
-= 1.0.0 =
-*Release Date - 15th December, 2021*
-
-* First release!
+= 1.0.0 (2021-12-15) =
+First release.
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Security release. No changes to slider settings or behavior.
 
 = 1.3.4 =
 Adds an optional Play/Pause button, disabled by default. Enable it per slider under Options > Navigation. Tested with WordPress 7.1.3.
