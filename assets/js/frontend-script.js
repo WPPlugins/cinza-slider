@@ -1,3 +1,22 @@
+// Keyboard focus rings: some browsers (Arc, Safari) match :focus-visible after mouse clicks
+// or on page load, so the plugin's rings only show while <html> has .cinza-keyboard, added on a
+// key press and removed on any mouse or touch press. Registered before the page is ready so the
+// first key press counts.
+(function() {
+    var root = document.documentElement;
+    document.addEventListener('keydown', function(event) {
+        if ( event.metaKey || event.ctrlKey || event.altKey ) {
+            return;
+        }
+        root.classList.add('cinza-keyboard');
+    }, true);
+    ['pointerdown', 'mousedown', 'touchstart'].forEach(function(type) {
+        document.addEventListener(type, function() {
+            root.classList.remove('cinza-keyboard');
+        }, { capture: true, passive: true });
+    });
+})();
+
 jQuery(document).ready(function($) {
 
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -25,6 +44,29 @@ jQuery(document).ready(function($) {
             if ( flkty && flkty.options.autoPlay && !flkty.options.pauseAutoPlayOnHover && !flkty.options.draggable ) {
                 flkty.off('pointerDown', window.Flickity.prototype.stopPlayer);
             }
+
+            if ( !flkty || !flkty.options.autoPlay ) {
+                return;
+            }
+
+            // Visitors who ask their system for less motion get a still slider; the
+            // Play button can still start it (WCAG 2.2.2, 2.3.3).
+            if ( window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ) {
+                flkty.stopPlayer();
+            }
+
+            // Stop autoplay once a keyboard user tabs into the slider, so the slide they are
+            // on doesn't move away from them. Mouse clicks and the Play/Pause button itself
+            // are left alone.
+            this.addEventListener('focusin', function(event) {
+                var target = event.target;
+                if ( target.closest && target.closest('.cinza-slider-play-pause') ) {
+                    return;
+                }
+                if ( document.documentElement.classList.contains('cinza-keyboard') ) {
+                    flkty.stopPlayer();
+                }
+            });
         });
     }, 0);
 
